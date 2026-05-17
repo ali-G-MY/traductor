@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor en Tiempo Real</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-language"></i>
+                <h1>LiveSync <span>Translator</span></h1>
+            </div>
+            <p class="subtitle">Traducción de voz en tiempo real directa a tus audífonos</p>
+        </header>
+
+        <main class="translator-card glass-panel">
+            <div class="controls">
+                <div class="input-group">
+                    <label for="sourceLang">Idioma a Escuchar:</label>
+                    <select id="sourceLang" class="glass-select">
+                        <option value="en-US">Inglés (English)</option>
+                        <option value="fr-FR">Francés (Français)</option>
+                        <option value="pt-BR">Portugués (Português)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group toggle-group">
+                    <label for="ttsToggle">Hablar traducción en los audífonos</label>
+                    <label class="switch">
+                        <input type="checkbox" id="ttsToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mic-container">
+                <button id="micBtn" class="mic-button">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div id="statusText" class="status-text">Presiona el micrófono para comenzar</div>
+            </div>
+
+            <div class="transcription-area">
+                <div class="text-box glass-panel source-text">
+                    <div class="box-header">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span>Texto Escuchado</span>
+                    </div>
+                    <div id="originalText" class="content-text placeholder">Esperando a que hables...</div>
+                </div>
+
+                <div class="text-box glass-panel translated-text">
+                    <div class="box-header">
+                        <i class="fa-solid fa-language"></i>
+                        <span>Traducción (Español)</span>
+                    </div>
+                    <div id="translatedText" class="content-text placeholder">La traducción aparecerá aquí...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
